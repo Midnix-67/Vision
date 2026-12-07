@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .arc { stroke: #221D1A; }
+    @media (prefers-color-scheme: dark) { .arc { stroke: #FCFBF8; } }
+  </style>
+  <path
+    class="arc"
+    d="M 14.5 22 A 21.5 21.5 0 1 0 51.5 39.5"
+    stroke-opacity="0.82"
+    stroke-width="4.4"
+    stroke-linecap="round"
+  />
+  <circle cx="52.5" cy="31.5" r="3.4" fill="#E07A48" />
+  <path d="M 17 16.5 L 27.5 16.5 L 35.8 42.5 L 29.8 46 Z" fill="#C85A32" />
+  <path d="M 29.8 46 L 52.5 11.5 L 41.5 11.5 L 26.8 36.8 Z" fill="#E07A48" />
+  <path d="M 26.8 36.8 L 32 27.2 L 35.8 42.5 L 29.8 46 Z" fill="#9E3E1C" />
+</svg>

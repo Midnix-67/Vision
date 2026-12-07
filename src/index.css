@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-display: "General Sans", "DM Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Warm Alabaster (Daylight Paper) */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.958 0.011 76);
+  --foreground: oklch(0.205 0.018 50);
+  --card: oklch(0.992 0.004 80);
+  --card-foreground: oklch(0.205 0.018 50);
+  --popover: oklch(0.994 0.004 80);
+  --popover-foreground: oklch(0.205 0.018 50);
+  --primary: oklch(0.575 0.165 36);
+  --primary-foreground: oklch(0.988 0.004 80);
+  --secondary: oklch(0.935 0.012 75);
+  --secondary-foreground: oklch(0.24 0.020 50);
+  --muted: oklch(0.935 0.011 76);
+  --muted-foreground: oklch(0.475 0.018 55);
+  --accent: oklch(0.928 0.018 68);
+  --accent-foreground: oklch(0.21 0.020 48);
+  --destructive: oklch(0.565 0.215 26);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.892 0.014 74);
+  --input: oklch(0.875 0.015 74);
+  --ring: oklch(0.575 0.165 36);
+}
+
+/* Espresso (Evening Warm Dark) */
+.dark {
+  --background: oklch(0.145 0.015 48);
+  --foreground: oklch(0.948 0.010 75);
+  --card: oklch(0.188 0.016 50);
+  --card-foreground: oklch(0.948 0.010 75);
+  --popover: oklch(0.198 0.016 50);
+  --popover-foreground: oklch(0.948 0.010 75);
+  --primary: oklch(0.685 0.160 42);
+  --primary-foreground: oklch(0.15 0.015 45);
+  --secondary: oklch(0.245 0.018 50);
+  --secondary-foreground: oklch(0.948 0.010 75);
+  --muted: oklch(0.235 0.016 50);
+  --muted-foreground: oklch(0.695 0.016 65);
+  --accent: oklch(0.260 0.022 48);
+  --accent-foreground: oklch(0.955 0.010 75);
+  --destructive: oklch(0.640 0.200 28);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.285 0.018 52);
+  --input: oklch(0.310 0.020 52);
+  --ring: oklch(0.685 0.160 42);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scrollbar-color: var(--border) transparent;
+    scrollbar-width: thin;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    caret-color: var(--primary);
+  }
+  h1, h2, h3, [data-slot="dialog-title"] {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 22%, transparent);
+    color: var(--foreground);
+  }
+}
+
+/* Tactile Micro-interactions */
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes check-pop {
+  0% { transform: scale(0.92); }
+  50% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.45); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-slide-in-right {
+    animation: slide-in-right 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-fade-up {
+    animation: fade-up 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-check-pop {
+    animation: check-pop 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-live-dot {
+    animation: pulse-ring 1.8s ease-in-out infinite;
+  }
+}
+
+/* Coarse pointers: always show row actions & 44px touch targets */
+@media (pointer: coarse) {
+  .touch-visible {
+    opacity: 1 !important;
+  }
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+.md-preview p { margin: 0.35rem 0; }
+.md-preview h3, .md-preview h4, .md-preview h5 { font-weight: 600; margin: 0.5rem 0 0.25rem; }
+.md-preview code { @apply rounded bg-muted px-1 py-0.5 font-mono text-xs; }
+.md-preview a { @apply text-primary underline underline-offset-2; }
+.md-list { @apply my-1 list-disc pl-5 space-y-0.5; }
+.md-check { @apply list-none -ml-4 flex items-center gap-1.5; }
